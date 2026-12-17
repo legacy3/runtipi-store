@@ -1,0 +1,47 @@
+x-runtipi:
+  schema_version: 2
+  overrides: []
+
+services:
+  damail:
+    image: ghcr.io/gopkg-dev/damail:v0.6.0
+    x-runtipi:
+      is_main: true
+      internal_port: 8787
+    restart: unless-stopped
+    depends_on:
+      damail-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://damail:${DAMAIL_DB_PASSWORD:?Missing database password}@damail-db:5432/damail
+      MASTER_KEY: ${DAMAIL_MASTER_KEY:?Missing master key}
+      PUBLIC_URL: ${DAMAIL_PUBLIC_URL:?Missing public URL}
+      COOKIE_SECURE: "true"
+      MCP_OAUTH_SEND_LIMIT_PER_HOUR: "0"
+      UPDATE_CHECK: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  # Runtipi adds a per-app network and only joins the main service to Traefik.
+  damail-db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    stop_grace_period: 1m
+    environment:
+      POSTGRES_USER: damail
+      POSTGRES_PASSWORD: ${DAMAIL_DB_PASSWORD:?Missing database password}
+      POSTGRES_DB: damail
+    volumes:
+      - ${APP_DATA_DIR}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "damail", "-d", "damail"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s

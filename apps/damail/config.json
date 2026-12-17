@@ -1,0 +1,46 @@
+{
+  "name": "DaMail",
+  "id": "damail",
+  "available": true,
+  "short_desc": "A unified web inbox for Gmail, Microsoft Graph and IMAP with optional AI tools.",
+  "author": "gopkg-dev",
+  "port": 8787,
+  "categories": ["utilities", "ai"],
+  "description": "Sync mail, search across accounts and review drafts in a single self-hosted web client.",
+  "tipi_version": 1,
+  "version": "v0.6.0",
+  "source": "https://github.com/gopkg-dev/damail",
+  "website": "https://damail.app/",
+  "exposable": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1797465600000,
+  "updated_at": 1797465600000,
+  "dynamic_config": true,
+  "min_tipi_version": "4.12.0",
+  "form_fields": [
+    {
+      "type": "url",
+      "label": "Public HTTPS URL",
+      "hint": "Use the final Traefik URL without a path or trailing slash, including during private setup.",
+      "placeholder": "https://inbox.example.org",
+      "regex": "^https://[a-zA-Z0-9.-]+$",
+      "pattern_error": "Enter an HTTPS origin without a trailing slash.",
+      "required": true,
+      "env_variable": "DAMAIL_PUBLIC_URL"
+    },
+    {
+      "type": "random",
+      "label": "Credential encryption and session key",
+      "env_variable": "DAMAIL_MASTER_KEY",
+      "min": 64,
+      "encoding": "hex"
+    },
+    {
+      "type": "random",
+      "label": "PostgreSQL password",
+      "env_variable": "DAMAIL_DB_PASSWORD",
+      "min": 64,
+      "encoding": "hex"
+    }
+  ]
+}

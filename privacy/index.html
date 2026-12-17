@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What DaMail accesses, why it keeps local copies, and how to revoke access or delete stored data.">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy policy · DaMail</title>
+  <link rel="canonical" href="https://legacy3.github.io/runtipi-store/privacy/">
+  <link rel="icon" type="image/svg+xml" href="../logo.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="../"><img width="36" height="36" alt="" src="../logo.svg">DaMail</a>
+  <nav aria-label="Main"><a href="../">Overview</a><a href="../privacy/" aria-current="page">Privacy</a><a href="../terms/">Terms</a></nav>
+</div></header>
+<main>
+<article><div class="eyebrow">DaMail</div><h1>Privacy policy</h1><p class="date">Effective 17 December 2026</p>
+
+<p>This policy covers the personal installation of DaMail operated by its owner and these public information pages. Only the owner may connect mailboxes. The owner runs the email client independently of the DaMail open-source project.</p>
+<h2>Google account access</h2>
+<p>When the owner connects Gmail, Google handles sign-in and consent. DaMail requests basic profile information and the email address to identify the account. The full Gmail permission (https://mail.google.com/) lets DaMail read, compose, send, organize and permanently delete mail through Gmail’s IMAP and SMTP interfaces.</p>
+<p>DaMail receives OAuth tokens so it can synchronize in the background while the browser is closed. Google keeps the Google account password. The owner can authorize each mailbox separately.</p>
+<h2>What the server stores</h2>
+<p>The private server stores account settings, addresses, recipients, subjects, message bodies, attachments, folders, flags, drafts and search indexes. It uses this information to display conversations, search mail, synchronize changes and deliver messages. It also keeps operational logs for troubleshooting and security.</p>
+<p>DaMail encrypts mailbox credentials and OAuth tokens with a server-side key. HTTPS protects browser connections. The server needs access to readable mail to provide search and synchronization. Anyone with administrative control of the server could access the stored data.</p>
+<h2>Who receives data</h2>
+<p>The server communicates with connected mail providers and sends outgoing messages to the recipients selected by the owner. Encrypted backup copies are transferred to Tresorit for disaster recovery. External mail integrations have no access by default.</p>
+<p>Automatic AI analysis is off. When the owner invokes AI features such as translation, search or drafting, DaMail may send the prompt, relevant message content, addresses and context to OpenRouter and its selected model provider. Their processing and retention policies apply. The owner can leave these features unused or disable AI in settings. See <a href="https://openrouter.ai/privacy">OpenRouter’s privacy policy</a>.</p>
+<p>The operator does not sell Google user data, use it for advertising or use it to train general-purpose models. DaMail’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+<h2 id="disconnect">Disconnecting an account and deleting data</h2>
+<p>To stop Google access, remove the connection in <a href="https://myaccount.google.com/connections">Google Account settings</a>. Revocation stops future authorized access. It leaves existing local copies in place. To remove the synchronized mailbox from this server, use Settings → Accounts in the private client and remove the account. Disconnecting a mailbox leaves the provider’s copy intact.</p>
+<p>DaMail keeps synchronized mail while the account remains connected. Server-side deletions appear after synchronization, and unused message files are cleaned up periodically. Narrowing the sync range does not erase previously downloaded mail. Logs and saved AI conversations may persist separately. Older copies can remain in backups until rotation. The retention schedule keeps seven local snapshots and selects daily, weekly, monthly and yearly recovery points for off-site storage, including up to three yearly points.</p>
+<h2>This website and contact</h2>
+<p>These pages contain no forms, advertising or analytics. GitHub Pages hosts them and logs visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+<p>For privacy questions or deletion requests, contact the installation owner using the support email shown on the Google consent screen. Do not send passwords, tokens or message contents.</p>
+</article>
+</main>
+<footer><div class="wrap bar">
+  <p>Private installation of <a href="https://github.com/gopkg-dev/damail">DaMail</a></p>
+  <div class="links"><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms of service</a></div>
+</div></footer>
+</body>
+</html>

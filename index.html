@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How this private installation of DaMail connects to Gmail, synchronizes mail and handles account access.">
+  <meta name="referrer" content="no-referrer">
+  <title>Self-hosted email · DaMail</title>
+  <link rel="canonical" href="https://legacy3.github.io/runtipi-store/">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="./"><img width="36" height="36" alt="" src="./logo.svg">DaMail</a>
+  <nav aria-label="Main"><a href="./" aria-current="page">Overview</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></nav>
+</div></header>
+<main>
+
+<div class="hero"><div class="wrap split">
+  <div>
+    <div class="eyebrow">Self-hosted email</div>
+    <h1>One inbox for<br><span>all your mail.</span></h1>
+    <p>DaMail brings Gmail, Outlook and IMAP accounts together in a browser. This private installation lets its owner read, search and reply across accounts from any device.</p>
+    <a class="link" href="privacy/">Read the privacy policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <img class="art" src="mail.svg" width="510" height="384" alt="">
+</div></div>
+<section class="wrap">
+  <h2>How DaMail uses Gmail</h2>
+  <p>DaMail requests full Gmail access because it uses IMAP to sync mail and SMTP to send it.</p>
+  <div class="features">
+  <div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></div><h3>Read and search</h3><p>DaMail downloads messages and attachments to the private server so the owner can search across connected accounts.</p></div>
+  <div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13A9 9 0 0 1 6 19l-3-3m0 5v-5h5"/></svg></div><h3>Keep folders in sync</h3><p>Reading, moving or deleting a message in DaMail updates the connected mailbox. Changes in Gmail sync back to DaMail.</p></div>
+  <div><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4 19-6zM10 13 21 3"/></svg></div><h3>Draft and send</h3><p>The owner chooses the sending account and approves outgoing mail. Optional AI tools can send relevant content to external providers for drafting.</p></div>
+  </div>
+  <aside><p>This site explains the private client. It has no mailbox sign-in or public registration. See <a href="privacy/#disconnect">how to disconnect an account</a>.</p></aside>
+</section>
+
+</main>
+<footer><div class="wrap bar">
+  <p>Private installation of <a href="https://github.com/gopkg-dev/damail">DaMail</a></p>
+  <div class="links"><a href="./privacy/">Privacy policy</a><a href="./terms/">Terms of service</a></div>
+</div></footer>
+</body>
+</html>

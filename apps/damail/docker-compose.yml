@@ -19,8 +19,20 @@ services:
       COOKIE_SECURE: "true"
       MCP_OAUTH_SEND_LIMIT_PER_HOUR: "0"
       UPDATE_CHECK: "false"
+    # v0.6.0 has no web manifest. Add install metadata to an ephemeral
+    # copy of the bundled UI without modifying the image or caching mail.
+    command:
+      - sh
+      - -ec
+      - |
+        export WEB_DIST=/tmp/damail-web
+        mkdir -p "$$WEB_DIST"
+        cp -R /app/web/. /opt/damail-pwa/. "$$WEB_DIST/"
+        sed -i '/<head>/a\    <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png">' "$$WEB_DIST/index.html"
+        exec node dist/index.js
     volumes:
       - ${APP_DATA_DIR}/data:/data
+      - ${ROOT_FOLDER_HOST}/apps/${APP_STORE_ID}/${APP_NAME}/pwa:/opt/damail-pwa:ro
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/healthz"]
       interval: 30s
